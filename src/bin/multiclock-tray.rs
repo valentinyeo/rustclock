@@ -207,7 +207,9 @@ mod win_tray {
         font: HFONT,
         font_bold: HFONT,
         font_small: HFONT,
+        #[allow(dead_code)]
         btn_running: HWND,
+        #[allow(dead_code)]
         btn_new: HWND,
         timer_list: HWND,
         btn_stop: HWND,
@@ -336,12 +338,12 @@ mod win_tray {
         ];
         let mut xor_bits = [0u8; 16 * 16 * 4];
         let mut and_bits = [0u8; 16 * 4];
-        for row in 0..16 {
+        for (row, prow) in P.iter().enumerate() {
             let mut b0 = 0u8;
             let mut b1 = 0u8;
-            for col in 0..16 {
+            for (col, &px) in prow.iter().enumerate() {
                 let idx = (row * 16 + col) * 4;
-                if P[row][col] == 1 {
+                if px == 1 {
                     xor_bits[idx..idx + 4].copy_from_slice(&[0xFF, 0xFF, 0xFF, 0xFF]);
                 } else if col < 8 {
                     b0 |= 1 << (7 - col);
@@ -1193,6 +1195,7 @@ mod win_tray {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     unsafe fn create_ctrl(
         hinst: HINSTANCE,
         class: &str,
