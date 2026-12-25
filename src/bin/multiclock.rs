@@ -113,7 +113,9 @@ fn run_command(args: &[String]) -> Result<(), String> {
         }
         "start" => {
             if rest.len() < 3 {
-                return Err("Usage: multiclock start <client> <task> <rate> [--notes \"...\"]".to_string());
+                return Err(
+                    "Usage: multiclock start <client> <task> <rate> [--notes \"...\"]".to_string(),
+                );
             }
             let rate: f64 = rest[2]
                 .parse()
@@ -155,7 +157,9 @@ fn run_command(args: &[String]) -> Result<(), String> {
             println!("Archived: {}", short_id(&full));
         }
         "unarchive" => {
-            let id = rest.first().ok_or("Usage: multiclock unarchive <timer_id>")?;
+            let id = rest
+                .first()
+                .ok_or("Usage: multiclock unarchive <timer_id>")?;
             let full = client.unarchive_timer(id)?;
             println!("Unarchived: {}", short_id(&full));
         }
@@ -168,9 +172,9 @@ fn run_command(args: &[String]) -> Result<(), String> {
             println!("{val}");
         }
         "edit" => {
-            let id = rest
-                .first()
-                .ok_or("Usage: multiclock edit <timer_id> [--desc \"...\"] [--notes \"...\"] [--rate N]")?;
+            let id = rest.first().ok_or(
+                "Usage: multiclock edit <timer_id> [--desc \"...\"] [--notes \"...\"] [--rate N]",
+            )?;
             let mut desc = None;
             let mut notes = None;
             let mut rate = None;
@@ -262,7 +266,10 @@ fn run_command(args: &[String]) -> Result<(), String> {
                 );
             };
             let res = client.summary(f, t, group)?;
-            println!("{:<32} {:>8} {:>8} {:>10}", "GROUP", "SESSIONS", "HOURS", "AMOUNT");
+            println!(
+                "{:<32} {:>8} {:>8} {:>10}",
+                "GROUP", "SESSIONS", "HOURS", "AMOUNT"
+            );
             println!("{}", "-".repeat(62));
             for row in res.breakdown {
                 println!(

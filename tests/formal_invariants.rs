@@ -92,7 +92,8 @@ fn exhaustive_power_poll_mode_stops_when_display_off_or_suspended() {
         for system_awake in [false, true] {
             for popup_visible in [false, true] {
                 for on_battery in [false, true] {
-                    let mode = PollMode::resolve(display_on, system_awake, popup_visible, on_battery);
+                    let mode =
+                        PollMode::resolve(display_on, system_awake, popup_visible, on_battery);
                     if !display_on || !system_awake {
                         assert_eq!(mode, PollMode::Suspended);
                         assert_eq!(mode.interval_and_tolerance_ms(), None);

@@ -30,6 +30,7 @@ ureq = { version = "2.10", default-features = false, features = ["tls", "json"] 
 windows-sys = { version = "0.59", features = [
     "Win32_Foundation",
     "Win32_Graphics_Gdi",
+    "Win32_Security",
     "Win32_System_LibraryLoader",
     "Win32_System_Power",
     "Win32_System_Threading",

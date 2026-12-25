@@ -24,7 +24,9 @@ fn run_self_test() -> Result<String, String> {
     if (earned - 60.0).abs() > 0.001 {
         return Err("earned amount math failed".to_string());
     }
-    Ok(format!("self-test ok version={VERSION} earned_check={earned:.2}"))
+    Ok(format!(
+        "self-test ok version={VERSION} earned_check={earned:.2}"
+    ))
 }
 
 fn handle_cli_flags(args: &[String]) -> Option<ExitCode> {
@@ -43,7 +45,11 @@ fn handle_cli_flags(args: &[String]) -> Option<ExitCode> {
             Some(ExitCode::SUCCESS)
         }
         "--doctor" => {
-            let platform = if cfg!(windows) { "windows" } else { "non-windows" };
+            let platform = if cfg!(windows) {
+                "windows"
+            } else {
+                "non-windows"
+            };
             let configured = Config::load_from_env_and_disk().is_ok();
             println!("ok version={VERSION} platform={platform} configured={configured}");
             Some(ExitCode::SUCCESS)
@@ -68,7 +74,9 @@ fn main() -> ExitCode {
     if let Some(code) = handle_cli_flags(&args) {
         return code;
     }
-    eprintln!("multiclock-tray GUI runs on Windows. Use `multiclock` CLI on Linux, or pass --self-test.");
+    eprintln!(
+        "multiclock-tray GUI runs on Windows. Use `multiclock` CLI on Linux, or pass --self-test."
+    );
     ExitCode::from(1)
 }
 
@@ -90,7 +98,9 @@ mod win_tray {
 
     use multiclock_rs::core::client::ApiClient;
     use multiclock_rs::core::config::Config;
-    use multiclock_rs::core::model::{earned_amount, format_tray_elapsed, ClientInfo, PollMode, Timer};
+    use multiclock_rs::core::model::{
+        earned_amount, format_tray_elapsed, ClientInfo, PollMode, Timer,
+    };
 
     use windows_sys::core::GUID;
     use windows_sys::Win32::Foundation::{
@@ -112,9 +122,7 @@ mod win_tray {
         PROCESS_INFORMATION, PROCESS_POWER_THROTTLING_CURRENT_VERSION,
         PROCESS_POWER_THROTTLING_EXECUTION_SPEED, PROCESS_POWER_THROTTLING_STATE, STARTUPINFOW,
     };
-    use windows_sys::Win32::UI::Controls::{
-        DRAWITEMSTRUCT, MEASUREITEMSTRUCT, ODS_SELECTED,
-    };
+    use windows_sys::Win32::UI::Controls::{DRAWITEMSTRUCT, MEASUREITEMSTRUCT, ODS_SELECTED};
     use windows_sys::Win32::UI::Shell::{
         ShellExecuteW, Shell_NotifyIconW, NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIIF_INFO,
         NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW,
@@ -306,22 +314,22 @@ mod win_tray {
 
     unsafe fn create_clock_icon(hinst: HINSTANCE) -> HICON {
         const P: [[u8; 16]; 16] = [
-            [0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0],
-            [0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0],
-            [0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0],
-            [0,1,0,0,0,0,0,1,0,0,0,0,0,0,1,0],
-            [0,1,0,0,0,0,0,1,0,0,0,0,0,0,1,0],
-            [1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1],
-            [1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1],
-            [1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1],
-            [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-            [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-            [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-            [0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0],
-            [0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0],
-            [0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0],
-            [0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0],
-            [0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0],
+            [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+            [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0],
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+            [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
+            [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
+            [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+            [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+            [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0],
+            [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
         ];
         let mut xor_bits = [0u8; 16 * 16 * 4];
         let mut and_bits = [0u8; 16 * 4];
@@ -346,16 +354,96 @@ mod win_tray {
 
     unsafe fn create_count_icon(count: usize) -> HICON {
         const DIGITS: [[[u8; 5]; 7]; 10] = [
-            [[0,1,1,1,0],[1,0,0,0,1],[1,0,0,1,1],[1,0,1,0,1],[1,1,0,0,1],[1,0,0,0,1],[0,1,1,1,0]],
-            [[0,0,1,0,0],[0,1,1,0,0],[0,0,1,0,0],[0,0,1,0,0],[0,0,1,0,0],[0,0,1,0,0],[0,1,1,1,0]],
-            [[0,1,1,1,0],[1,0,0,0,1],[0,0,0,0,1],[0,0,0,1,0],[0,0,1,0,0],[0,1,0,0,0],[1,1,1,1,1]],
-            [[0,1,1,1,0],[1,0,0,0,1],[0,0,0,0,1],[0,0,1,1,0],[0,0,0,0,1],[1,0,0,0,1],[0,1,1,1,0]],
-            [[0,0,0,1,0],[0,0,1,1,0],[0,1,0,1,0],[1,0,0,1,0],[1,1,1,1,1],[0,0,0,1,0],[0,0,0,1,0]],
-            [[1,1,1,1,1],[1,0,0,0,0],[1,1,1,1,0],[0,0,0,0,1],[0,0,0,0,1],[1,0,0,0,1],[0,1,1,1,0]],
-            [[0,1,1,1,0],[1,0,0,0,0],[1,0,0,0,0],[1,1,1,1,0],[1,0,0,0,1],[1,0,0,0,1],[0,1,1,1,0]],
-            [[1,1,1,1,1],[0,0,0,0,1],[0,0,0,1,0],[0,0,1,0,0],[0,0,1,0,0],[0,0,1,0,0],[0,0,1,0,0]],
-            [[0,1,1,1,0],[1,0,0,0,1],[1,0,0,0,1],[0,1,1,1,0],[1,0,0,0,1],[1,0,0,0,1],[0,1,1,1,0]],
-            [[0,1,1,1,0],[1,0,0,0,1],[1,0,0,0,1],[0,1,1,1,1],[0,0,0,0,1],[1,0,0,0,1],[0,1,1,1,0]],
+            [
+                [0, 1, 1, 1, 0],
+                [1, 0, 0, 0, 1],
+                [1, 0, 0, 1, 1],
+                [1, 0, 1, 0, 1],
+                [1, 1, 0, 0, 1],
+                [1, 0, 0, 0, 1],
+                [0, 1, 1, 1, 0],
+            ],
+            [
+                [0, 0, 1, 0, 0],
+                [0, 1, 1, 0, 0],
+                [0, 0, 1, 0, 0],
+                [0, 0, 1, 0, 0],
+                [0, 0, 1, 0, 0],
+                [0, 0, 1, 0, 0],
+                [0, 1, 1, 1, 0],
+            ],
+            [
+                [0, 1, 1, 1, 0],
+                [1, 0, 0, 0, 1],
+                [0, 0, 0, 0, 1],
+                [0, 0, 0, 1, 0],
+                [0, 0, 1, 0, 0],
+                [0, 1, 0, 0, 0],
+                [1, 1, 1, 1, 1],
+            ],
+            [
+                [0, 1, 1, 1, 0],
+                [1, 0, 0, 0, 1],
+                [0, 0, 0, 0, 1],
+                [0, 0, 1, 1, 0],
+                [0, 0, 0, 0, 1],
+                [1, 0, 0, 0, 1],
+                [0, 1, 1, 1, 0],
+            ],
+            [
+                [0, 0, 0, 1, 0],
+                [0, 0, 1, 1, 0],
+                [0, 1, 0, 1, 0],
+                [1, 0, 0, 1, 0],
+                [1, 1, 1, 1, 1],
+                [0, 0, 0, 1, 0],
+                [0, 0, 0, 1, 0],
+            ],
+            [
+                [1, 1, 1, 1, 1],
+                [1, 0, 0, 0, 0],
+                [1, 1, 1, 1, 0],
+                [0, 0, 0, 0, 1],
+                [0, 0, 0, 0, 1],
+                [1, 0, 0, 0, 1],
+                [0, 1, 1, 1, 0],
+            ],
+            [
+                [0, 1, 1, 1, 0],
+                [1, 0, 0, 0, 0],
+                [1, 0, 0, 0, 0],
+                [1, 1, 1, 1, 0],
+                [1, 0, 0, 0, 1],
+                [1, 0, 0, 0, 1],
+                [0, 1, 1, 1, 0],
+            ],
+            [
+                [1, 1, 1, 1, 1],
+                [0, 0, 0, 0, 1],
+                [0, 0, 0, 1, 0],
+                [0, 0, 1, 0, 0],
+                [0, 0, 1, 0, 0],
+                [0, 0, 1, 0, 0],
+                [0, 0, 1, 0, 0],
+            ],
+            [
+                [0, 1, 1, 1, 0],
+                [1, 0, 0, 0, 1],
+                [1, 0, 0, 0, 1],
+                [0, 1, 1, 1, 0],
+                [1, 0, 0, 0, 1],
+                [1, 0, 0, 0, 1],
+                [0, 1, 1, 1, 0],
+            ],
+            [
+                [0, 1, 1, 1, 0],
+                [1, 0, 0, 0, 1],
+                [1, 0, 0, 0, 1],
+                [0, 1, 1, 1, 1],
+                [0, 0, 0, 0, 1],
+                [1, 0, 0, 0, 1],
+                [0, 1, 1, 1, 0],
+            ],
         ];
         let screen_dc = GetDC(null_mut());
         if screen_dc.is_null() {
@@ -381,7 +469,8 @@ mod win_tray {
             biClrImportant: 0,
         };
         let mut bits_ptr: *mut c_void = null_mut();
-        let color_bmp = CreateDIBSection(mem_dc, &bmi, DIB_RGB_COLORS, &mut bits_ptr, null_mut(), 0);
+        let color_bmp =
+            CreateDIBSection(mem_dc, &bmi, DIB_RGB_COLORS, &mut bits_ptr, null_mut(), 0);
         if color_bmp.is_null() || bits_ptr.is_null() {
             DeleteDC(mem_dc);
             ReleaseDC(null_mut(), screen_dc);
@@ -594,7 +683,14 @@ mod win_tray {
             let url = to_wide(&format!("{}/timers", client.config().base_url));
             let verb = to_wide("open");
             unsafe {
-                ShellExecuteW(self.main_hwnd, verb.as_ptr(), url.as_ptr(), null(), null(), SW_SHOW);
+                ShellExecuteW(
+                    self.main_hwnd,
+                    verb.as_ptr(),
+                    url.as_ptr(),
+                    null(),
+                    null(),
+                    SW_SHOW,
+                );
             }
         }
 
@@ -606,7 +702,15 @@ mod win_tray {
                 let sh = GetSystemMetrics(SM_CYSCREEN);
                 let x = (pt.x - POPUP_W / 2).clamp(0, (sw - POPUP_W).max(0));
                 let y = (pt.y - POPUP_H).clamp(0, (sh - POPUP_H).max(0));
-                SetWindowPos(self.popup_hwnd, null_mut(), x, y, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE);
+                SetWindowPos(
+                    self.popup_hwnd,
+                    null_mut(),
+                    x,
+                    y,
+                    0,
+                    0,
+                    SWP_NOSIZE | SWP_NOACTIVATE,
+                );
                 ShowWindow(self.popup_hwnd, SW_SHOW);
                 SetForegroundWindow(self.popup_hwnd);
             }
@@ -691,10 +795,23 @@ mod win_tray {
         fn switch_tab(&mut self, tab: Tab) {
             self.active_tab = tab;
             self.hide_edit_panel();
-            let run_vis = if tab == Tab::Running { SW_SHOW } else { SW_HIDE };
-            let new_vis = if tab == Tab::NewTimer { SW_SHOW } else { SW_HIDE };
+            let run_vis = if tab == Tab::Running {
+                SW_SHOW
+            } else {
+                SW_HIDE
+            };
+            let new_vis = if tab == Tab::NewTimer {
+                SW_SHOW
+            } else {
+                SW_HIDE
+            };
             unsafe {
-                for h in [self.timer_list, self.btn_stop, self.btn_pause, self.btn_refresh] {
+                for h in [
+                    self.timer_list,
+                    self.btn_stop,
+                    self.btn_pause,
+                    self.btn_refresh,
+                ] {
                     ShowWindow(h, run_vis);
                 }
                 for h in [
@@ -740,7 +857,13 @@ mod win_tray {
             bottom: card.top + 24,
         };
         let wn = to_wide(&t.client_name);
-        DrawTextW(hdc, wn.as_ptr(), (wn.len() - 1) as i32, &mut name_rc, DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
+        DrawTextW(
+            hdc,
+            wn.as_ptr(),
+            (wn.len() - 1) as i32,
+            &mut name_rc,
+            DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX,
+        );
 
         SetTextColor(hdc, if selected { 0x00FF_FFFF } else { 0x0000_8800 });
         let mut time_rc = RECT {
@@ -750,7 +873,13 @@ mod win_tray {
             bottom: card.top + 24,
         };
         let wt = to_wide(&format_tray_elapsed(t.elapsed_seconds));
-        DrawTextW(hdc, wt.as_ptr(), (wt.len() - 1) as i32, &mut time_rc, DT_RIGHT | DT_SINGLELINE | DT_NOPREFIX);
+        DrawTextW(
+            hdc,
+            wt.as_ptr(),
+            (wt.len() - 1) as i32,
+            &mut time_rc,
+            DT_RIGHT | DT_SINGLELINE | DT_NOPREFIX,
+        );
 
         SelectObject(hdc, st.font);
         SetTextColor(hdc, if selected { 0x00E0_E0E0 } else { 0x0040_4040 });
@@ -761,7 +890,13 @@ mod win_tray {
             bottom: card.top + 44,
         };
         let wd = to_wide(&t.task_description);
-        DrawTextW(hdc, wd.as_ptr(), (wd.len() - 1) as i32, &mut desc_rc, DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
+        DrawTextW(
+            hdc,
+            wd.as_ptr(),
+            (wd.len() - 1) as i32,
+            &mut desc_rc,
+            DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX,
+        );
 
         SelectObject(hdc, st.font_small);
         SetTextColor(hdc, if selected { 0x00C0_C0C0 } else { 0x0090_9090 });
@@ -780,7 +915,13 @@ mod win_tray {
             bottom: card.top + 62,
         };
         let wm = to_wide(&meta);
-        DrawTextW(hdc, wm.as_ptr(), (wm.len() - 1) as i32, &mut meta_rc, DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
+        DrawTextW(
+            hdc,
+            wm.as_ptr(),
+            (wm.len() - 1) as i32,
+            &mut meta_rc,
+            DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX,
+        );
         SelectObject(hdc, old_font);
     }
 
@@ -793,7 +934,18 @@ mod win_tray {
         let mut si: STARTUPINFOW = std::mem::zeroed();
         si.cb = std::mem::size_of::<STARTUPINFOW>() as u32;
         let mut pi: PROCESS_INFORMATION = std::mem::zeroed();
-        CreateProcessW(buf.as_ptr(), null_mut(), null(), null(), 0, 0, null(), null(), &si, &mut pi);
+        CreateProcessW(
+            buf.as_ptr(),
+            null_mut(),
+            null(),
+            null(),
+            0,
+            0,
+            null(),
+            null(),
+            &si,
+            &mut pi,
+        );
         DestroyWindow(main_hwnd);
     }
 
@@ -943,7 +1095,11 @@ mod win_tray {
                                 if let Some(t) = st.timers.get(idx) {
                                     set_window_text(
                                         st.btn_pause,
-                                        if t.status == "paused" { "Resume" } else { "Pause" },
+                                        if t.status == "paused" {
+                                            "Resume"
+                                        } else {
+                                            "Pause"
+                                        },
                                     );
                                 }
                             } else if notify == 2 {
@@ -957,7 +1113,9 @@ mod win_tray {
                             if let (Some(c), Some(t)) = (&st.client, st.timers.get(sel as usize)) {
                                 match c.stop_timer(&t.timer_id) {
                                     Ok(_) => set_window_text(st.lbl_status, "Timer stopped."),
-                                    Err(_) => set_window_text(st.lbl_status, "Failed to stop timer."),
+                                    Err(_) => {
+                                        set_window_text(st.lbl_status, "Failed to stop timer.")
+                                    }
                                 }
                                 st.refresh_data();
                             }
@@ -984,9 +1142,15 @@ mod win_tray {
                         if let (Some(c), Some(tid)) = (&st.client, st.editing_timer_id.clone()) {
                             let desc = read_window_text(st.edit_timer_desc);
                             let notes = read_window_text(st.edit_timer_notes);
-                            let rate: f64 = read_window_text(st.edit_timer_rate).parse().unwrap_or(0.0);
+                            let rate: f64 =
+                                read_window_text(st.edit_timer_rate).parse().unwrap_or(0.0);
                             if !desc.trim().is_empty() {
-                                let _ = c.edit_timer(&tid, Some(desc.trim()), Some(notes.trim()), Some(rate));
+                                let _ = c.edit_timer(
+                                    &tid,
+                                    Some(desc.trim()),
+                                    Some(notes.trim()),
+                                    Some(rate),
+                                );
                                 st.hide_edit_panel();
                                 st.refresh_data();
                             }
@@ -1004,9 +1168,14 @@ mod win_tray {
                                 .and_then(|c| c.default_hourly_rate)
                                 .unwrap_or(0.0);
                             if let Some(c) = &st.client {
-                                if c.start_timer(client_name.trim(), desc.trim(), rate, None).is_ok() {
+                                if c.start_timer(client_name.trim(), desc.trim(), rate, None)
+                                    .is_ok()
+                                {
                                     set_window_text(st.edit_desc, "");
-                                    st.show_balloon("Timer Started", &format!("{} - {}", client_name.trim(), desc.trim()));
+                                    st.show_balloon(
+                                        "Timer Started",
+                                        &format!("{} - {}", client_name.trim(), desc.trim()),
+                                    );
                                     st.switch_tab(Tab::Running);
                                     st.refresh_data();
                                 }
@@ -1126,33 +1295,287 @@ mod win_tray {
             let dash_y = btn_y + BTN_H + 4 + 18 + MARGIN;
             let save_w = (content_w - MARGIN) / 2;
 
-            let btn_running = create_ctrl(hinst, "BUTTON", "Running Timers", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON as u32 | BS_FLAT as u32, MARGIN, MARGIN, half_w, TAB_H, popup_hwnd, IDC_TAB_RUNNING);
-            let btn_new = create_ctrl(hinst, "BUTTON", "New Timer", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON as u32 | BS_FLAT as u32, MARGIN * 2 + half_w, MARGIN, half_w, TAB_H, popup_hwnd, IDC_TAB_NEW);
-            let timer_list = create_ctrl(hinst, "LISTBOX", "", WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | LBS_NOTIFY as u32 | LBS_HASSTRINGS as u32 | LBS_NOINTEGRALHEIGHT as u32 | LBS_OWNERDRAWFIXED as u32, MARGIN, content_y, content_w, list_h, popup_hwnd, IDC_TIMER_LIST);
-            let btn_stop = create_ctrl(hinst, "BUTTON", "Stop", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON as u32, MARGIN, btn_y, btn_w3, BTN_H, popup_hwnd, IDC_STOP_BTN);
-            let btn_pause = create_ctrl(hinst, "BUTTON", "Pause", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON as u32, MARGIN + btn_w3 + MARGIN, btn_y, btn_w3, BTN_H, popup_hwnd, IDC_PAUSE_BTN);
-            let btn_refresh = create_ctrl(hinst, "BUTTON", "Refresh", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON as u32, MARGIN + (btn_w3 + MARGIN) * 2, btn_y, btn_w3, BTN_H, popup_hwnd, IDC_REFRESH_BTN);
-            let lbl_status = create_ctrl(hinst, "STATIC", "", WS_CHILD | WS_VISIBLE | SS_LEFT, MARGIN, btn_y + BTN_H + 4, content_w, 18, popup_hwnd, IDC_STATUS_LABEL);
-            let btn_dashboard = create_ctrl(hinst, "BUTTON", "Open Dashboard", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON as u32, MARGIN, dash_y, content_w, BTN_H, popup_hwnd, IDC_DASHBOARD_BTN);
+            let btn_running = create_ctrl(
+                hinst,
+                "BUTTON",
+                "Running Timers",
+                WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON as u32 | BS_FLAT as u32,
+                MARGIN,
+                MARGIN,
+                half_w,
+                TAB_H,
+                popup_hwnd,
+                IDC_TAB_RUNNING,
+            );
+            let btn_new = create_ctrl(
+                hinst,
+                "BUTTON",
+                "New Timer",
+                WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON as u32 | BS_FLAT as u32,
+                MARGIN * 2 + half_w,
+                MARGIN,
+                half_w,
+                TAB_H,
+                popup_hwnd,
+                IDC_TAB_NEW,
+            );
+            let timer_list = create_ctrl(
+                hinst,
+                "LISTBOX",
+                "",
+                WS_CHILD
+                    | WS_VISIBLE
+                    | WS_BORDER
+                    | WS_VSCROLL
+                    | LBS_NOTIFY as u32
+                    | LBS_HASSTRINGS as u32
+                    | LBS_NOINTEGRALHEIGHT as u32
+                    | LBS_OWNERDRAWFIXED as u32,
+                MARGIN,
+                content_y,
+                content_w,
+                list_h,
+                popup_hwnd,
+                IDC_TIMER_LIST,
+            );
+            let btn_stop = create_ctrl(
+                hinst,
+                "BUTTON",
+                "Stop",
+                WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON as u32,
+                MARGIN,
+                btn_y,
+                btn_w3,
+                BTN_H,
+                popup_hwnd,
+                IDC_STOP_BTN,
+            );
+            let btn_pause = create_ctrl(
+                hinst,
+                "BUTTON",
+                "Pause",
+                WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON as u32,
+                MARGIN + btn_w3 + MARGIN,
+                btn_y,
+                btn_w3,
+                BTN_H,
+                popup_hwnd,
+                IDC_PAUSE_BTN,
+            );
+            let btn_refresh = create_ctrl(
+                hinst,
+                "BUTTON",
+                "Refresh",
+                WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON as u32,
+                MARGIN + (btn_w3 + MARGIN) * 2,
+                btn_y,
+                btn_w3,
+                BTN_H,
+                popup_hwnd,
+                IDC_REFRESH_BTN,
+            );
+            let lbl_status = create_ctrl(
+                hinst,
+                "STATIC",
+                "",
+                WS_CHILD | WS_VISIBLE | SS_LEFT,
+                MARGIN,
+                btn_y + BTN_H + 4,
+                content_w,
+                18,
+                popup_hwnd,
+                IDC_STATUS_LABEL,
+            );
+            let btn_dashboard = create_ctrl(
+                hinst,
+                "BUTTON",
+                "Open Dashboard",
+                WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON as u32,
+                MARGIN,
+                dash_y,
+                content_w,
+                BTN_H,
+                popup_hwnd,
+                IDC_DASHBOARD_BTN,
+            );
 
-            let lbl_edit_desc = create_ctrl(hinst, "STATIC", "Description:", WS_CHILD | SS_LEFT, MARGIN, content_y, content_w, 16, popup_hwnd, -1);
-            let edit_timer_desc = create_ctrl(hinst, "EDIT", "", WS_CHILD | WS_BORDER | ES_AUTOHSCROLL as u32 | WS_TABSTOP, MARGIN, content_y + 18, content_w, CTRL_H, popup_hwnd, IDC_EDIT_DESC);
-            let lbl_edit_notes = create_ctrl(hinst, "STATIC", "Notes:", WS_CHILD | SS_LEFT, MARGIN, content_y + 52, content_w, 16, popup_hwnd, -1);
-            let edit_timer_notes = create_ctrl(hinst, "EDIT", "", WS_CHILD | WS_BORDER | ES_AUTOHSCROLL as u32 | WS_TABSTOP, MARGIN, content_y + 70, content_w, CTRL_H, popup_hwnd, IDC_EDIT_NOTES);
-            let lbl_edit_rate = create_ctrl(hinst, "STATIC", "Rate ($/hr):", WS_CHILD | SS_LEFT, MARGIN, content_y + 104, content_w, 16, popup_hwnd, -1);
-            let edit_timer_rate = create_ctrl(hinst, "EDIT", "", WS_CHILD | WS_BORDER | ES_AUTOHSCROLL as u32 | WS_TABSTOP, MARGIN, content_y + 122, content_w, CTRL_H, popup_hwnd, IDC_EDIT_RATE);
-            let btn_edit_save = create_ctrl(hinst, "BUTTON", "Save", WS_CHILD | BS_PUSHBUTTON as u32, MARGIN, content_y + 160, save_w, BTN_H, popup_hwnd, IDC_EDIT_SAVE);
-            let btn_edit_cancel = create_ctrl(hinst, "BUTTON", "Cancel", WS_CHILD | BS_PUSHBUTTON as u32, MARGIN + save_w + MARGIN, content_y + 160, save_w, BTN_H, popup_hwnd, IDC_EDIT_CANCEL);
+            let lbl_edit_desc = create_ctrl(
+                hinst,
+                "STATIC",
+                "Description:",
+                WS_CHILD | SS_LEFT,
+                MARGIN,
+                content_y,
+                content_w,
+                16,
+                popup_hwnd,
+                -1,
+            );
+            let edit_timer_desc = create_ctrl(
+                hinst,
+                "EDIT",
+                "",
+                WS_CHILD | WS_BORDER | ES_AUTOHSCROLL as u32 | WS_TABSTOP,
+                MARGIN,
+                content_y + 18,
+                content_w,
+                CTRL_H,
+                popup_hwnd,
+                IDC_EDIT_DESC,
+            );
+            let lbl_edit_notes = create_ctrl(
+                hinst,
+                "STATIC",
+                "Notes:",
+                WS_CHILD | SS_LEFT,
+                MARGIN,
+                content_y + 52,
+                content_w,
+                16,
+                popup_hwnd,
+                -1,
+            );
+            let edit_timer_notes = create_ctrl(
+                hinst,
+                "EDIT",
+                "",
+                WS_CHILD | WS_BORDER | ES_AUTOHSCROLL as u32 | WS_TABSTOP,
+                MARGIN,
+                content_y + 70,
+                content_w,
+                CTRL_H,
+                popup_hwnd,
+                IDC_EDIT_NOTES,
+            );
+            let lbl_edit_rate = create_ctrl(
+                hinst,
+                "STATIC",
+                "Rate ($/hr):",
+                WS_CHILD | SS_LEFT,
+                MARGIN,
+                content_y + 104,
+                content_w,
+                16,
+                popup_hwnd,
+                -1,
+            );
+            let edit_timer_rate = create_ctrl(
+                hinst,
+                "EDIT",
+                "",
+                WS_CHILD | WS_BORDER | ES_AUTOHSCROLL as u32 | WS_TABSTOP,
+                MARGIN,
+                content_y + 122,
+                content_w,
+                CTRL_H,
+                popup_hwnd,
+                IDC_EDIT_RATE,
+            );
+            let btn_edit_save = create_ctrl(
+                hinst,
+                "BUTTON",
+                "Save",
+                WS_CHILD | BS_PUSHBUTTON as u32,
+                MARGIN,
+                content_y + 160,
+                save_w,
+                BTN_H,
+                popup_hwnd,
+                IDC_EDIT_SAVE,
+            );
+            let btn_edit_cancel = create_ctrl(
+                hinst,
+                "BUTTON",
+                "Cancel",
+                WS_CHILD | BS_PUSHBUTTON as u32,
+                MARGIN + save_w + MARGIN,
+                content_y + 160,
+                save_w,
+                BTN_H,
+                popup_hwnd,
+                IDC_EDIT_CANCEL,
+            );
 
-            let lbl_client = create_ctrl(hinst, "STATIC", "Client:", WS_CHILD | SS_LEFT, MARGIN, content_y, content_w, 18, popup_hwnd, -1);
-            let combo_client = create_ctrl(hinst, "COMBOBOX", "", WS_CHILD | CBS_DROPDOWN as u32 | CBS_AUTOHSCROLL as u32 | CBS_SORT as u32 | CBS_HASSTRINGS as u32 | WS_VSCROLL, MARGIN, content_y + 20, content_w, 200, popup_hwnd, IDC_CLIENT_COMBO);
-            let lbl_desc = create_ctrl(hinst, "STATIC", "Description:", WS_CHILD | SS_LEFT, MARGIN, content_y + 60, content_w, 18, popup_hwnd, -1);
-            let edit_desc = create_ctrl(hinst, "EDIT", "", WS_CHILD | WS_BORDER | ES_AUTOHSCROLL as u32 | WS_TABSTOP, MARGIN, content_y + 80, content_w, CTRL_H, popup_hwnd, IDC_DESC_EDIT);
-            let btn_start = create_ctrl(hinst, "BUTTON", "Start Timer", WS_CHILD | BS_DEFPUSHBUTTON as u32, MARGIN, content_y + 120, content_w, BTN_H + 4, popup_hwnd, IDC_START_BTN);
+            let lbl_client = create_ctrl(
+                hinst,
+                "STATIC",
+                "Client:",
+                WS_CHILD | SS_LEFT,
+                MARGIN,
+                content_y,
+                content_w,
+                18,
+                popup_hwnd,
+                -1,
+            );
+            let combo_client = create_ctrl(
+                hinst,
+                "COMBOBOX",
+                "",
+                WS_CHILD
+                    | CBS_DROPDOWN as u32
+                    | CBS_AUTOHSCROLL as u32
+                    | CBS_SORT as u32
+                    | CBS_HASSTRINGS as u32
+                    | WS_VSCROLL,
+                MARGIN,
+                content_y + 20,
+                content_w,
+                200,
+                popup_hwnd,
+                IDC_CLIENT_COMBO,
+            );
+            let lbl_desc = create_ctrl(
+                hinst,
+                "STATIC",
+                "Description:",
+                WS_CHILD | SS_LEFT,
+                MARGIN,
+                content_y + 60,
+                content_w,
+                18,
+                popup_hwnd,
+                -1,
+            );
+            let edit_desc = create_ctrl(
+                hinst,
+                "EDIT",
+                "",
+                WS_CHILD | WS_BORDER | ES_AUTOHSCROLL as u32 | WS_TABSTOP,
+                MARGIN,
+                content_y + 80,
+                content_w,
+                CTRL_H,
+                popup_hwnd,
+                IDC_DESC_EDIT,
+            );
+            let btn_start = create_ctrl(
+                hinst,
+                "BUTTON",
+                "Start Timer",
+                WS_CHILD | BS_DEFPUSHBUTTON as u32,
+                MARGIN,
+                content_y + 120,
+                content_w,
+                BTN_H + 4,
+                popup_hwnd,
+                IDC_START_BTN,
+            );
 
             for h in [
-                btn_running, btn_new, timer_list, btn_stop, btn_pause, btn_refresh,
-                combo_client, edit_desc, btn_start, lbl_client, lbl_desc, lbl_status, btn_dashboard,
+                btn_running,
+                btn_new,
+                timer_list,
+                btn_stop,
+                btn_pause,
+                btn_refresh,
+                combo_client,
+                edit_desc,
+                btn_start,
+                lbl_client,
+                lbl_desc,
+                lbl_status,
+                btn_dashboard,
             ] {
                 SendMessageW(h, WM_SETFONT, font as usize, 1);
             }
@@ -1173,8 +1596,10 @@ mod win_tray {
             nid.szTip[..tip.len()].copy_from_slice(&tip);
             Shell_NotifyIconW(NIM_ADD, &nid);
 
-            let p_disp: HPOWERNOTIFY = RegisterPowerSettingNotification(main_hwnd, &GUID_CONSOLE_DISPLAY_STATE, 0);
-            let p_acdc: HPOWERNOTIFY = RegisterPowerSettingNotification(main_hwnd, &GUID_ACDC_POWER_SOURCE, 0);
+            let p_disp: HPOWERNOTIFY =
+                RegisterPowerSettingNotification(main_hwnd, &GUID_CONSOLE_DISPLAY_STATE, 0);
+            let p_acdc: HPOWERNOTIFY =
+                RegisterPowerSettingNotification(main_hwnd, &GUID_ACDC_POWER_SOURCE, 0);
 
             TRAY.with(|c| {
                 *c.borrow_mut() = Some(TrayState {

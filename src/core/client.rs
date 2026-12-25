@@ -184,11 +184,21 @@ impl ApiClient {
     }
 
     pub fn pause_all(&self) -> Result<Value, String> {
-        self.request_json("POST", "/api/timers/pause-all", Some("pause-all"), Some(&json!({})))
+        self.request_json(
+            "POST",
+            "/api/timers/pause-all",
+            Some("pause-all"),
+            Some(&json!({})),
+        )
     }
 
     pub fn resume_all(&self) -> Result<Value, String> {
-        self.request_json("POST", "/api/timers/resume-all", Some("resume-all"), Some(&json!({})))
+        self.request_json(
+            "POST",
+            "/api/timers/resume-all",
+            Some("resume-all"),
+            Some(&json!({})),
+        )
     }
 
     pub fn edit_timer(

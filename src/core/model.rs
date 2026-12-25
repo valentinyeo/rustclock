@@ -140,7 +140,12 @@ pub enum PollMode {
 }
 
 impl PollMode {
-    pub fn resolve(display_on: bool, system_awake: bool, popup_visible: bool, on_battery: bool) -> Self {
+    pub fn resolve(
+        display_on: bool,
+        system_awake: bool,
+        popup_visible: bool,
+        on_battery: bool,
+    ) -> Self {
         if !display_on || !system_awake {
             Self::Suspended
         } else if popup_visible {

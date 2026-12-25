@@ -34,4 +34,4 @@ python3 .claude/skills/formal-verify-multiclock/scripts/check-mutation.py
 ## Coverage Record
 
 - Files: `src/core/model.rs`, `src/core/config.rs`, `src/core/client.rs`
-- Sync commit: initial `main` commit
+- Sync status: audited after rustfmt + clippy fixes (zero behavioral change)
