@@ -21,8 +21,8 @@ def main() -> int:
     args = parser.parse_args()
 
     bin_dir = Path(args.bin_dir).resolve()
-    cli_bin = bin_dir / exe_name("multiclock")
-    tray_bin = bin_dir / exe_name("multiclock-tray")
+    cli_bin = bin_dir / exe_name("rustclock")
+    tray_bin = bin_dir / exe_name("rustclock-tray")
     if not cli_bin.exists():
         print(f"Missing CLI binary: {cli_bin}", file=sys.stderr)
         return 1
@@ -162,7 +162,7 @@ def main() -> int:
             assert "test-key-123" not in res["stdout"]
             return res
 
-        check([str(cli_bin), "--version"], 0, "multiclock ")
+        check([str(cli_bin), "--version"], 0, "rustclock ")
         check([str(cli_bin), "--doctor"], 0, "url_configured=true")
         check([str(cli_bin), "start", "Acme", 'Build "Rust"', "150", "--notes", "clean"], 0, "Started: 11223344")
         check([str(cli_bin), "list"], 0, "Rust port")
@@ -182,7 +182,7 @@ def main() -> int:
 
         tray_info = None
         if tray_bin.exists():
-            check([str(tray_bin), "--version"], 0, "multiclock-tray ")
+            check([str(tray_bin), "--version"], 0, "rustclock-tray ")
             check([str(tray_bin), "--doctor"], 0, "ok version=")
             check([str(tray_bin), "--self-test"], 0, "self-test ok")
             tray_info = {"path": str(tray_bin), "size_bytes": tray_bin.stat().st_size}

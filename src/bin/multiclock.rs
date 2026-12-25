@@ -9,7 +9,7 @@ const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 fn print_help() {
     println!(
-        "multiclock {VERSION} - Multi-Clock time tracker CLI\n\n\
+        "rustclock {VERSION} - RustClock time tracker CLI\n\n\
          Commands:\n  \
          list                                              List active timers\n  \
          start <client> <task> <rate> [--notes \"...\"]     Start a timer\n  \
@@ -54,7 +54,7 @@ fn run_command(args: &[String]) -> Result<(), String> {
             return Ok(());
         }
         "--version" | "-V" | "version" => {
-            println!("multiclock {VERSION}");
+            println!("rustclock {VERSION}");
             return Ok(());
         }
         "--doctor" | "doctor" => {
@@ -114,7 +114,7 @@ fn run_command(args: &[String]) -> Result<(), String> {
         "start" => {
             if rest.len() < 3 {
                 return Err(
-                    "Usage: multiclock start <client> <task> <rate> [--notes \"...\"]".to_string(),
+                    "Usage: rustclock start <client> <task> <rate> [--notes \"...\"]".to_string(),
                 );
             }
             let rate: f64 = rest[2]
@@ -134,7 +134,7 @@ fn run_command(args: &[String]) -> Result<(), String> {
             println!("Started: {} {} ${:.0}/hr", short_id(&id), rest[0], rate);
         }
         "stop" => {
-            let id = rest.first().ok_or("Usage: multiclock stop <timer_id>")?;
+            let id = rest.first().ok_or("Usage: rustclock stop <timer_id>")?;
             let res = client.stop_timer(id)?;
             println!(
                 "Stopped: {} | {} | ${:.2}",
@@ -142,24 +142,24 @@ fn run_command(args: &[String]) -> Result<(), String> {
             );
         }
         "pause" => {
-            let id = rest.first().ok_or("Usage: multiclock pause <timer_id>")?;
+            let id = rest.first().ok_or("Usage: rustclock pause <timer_id>")?;
             let full = client.pause_timer(id)?;
             println!("Paused: {}", short_id(&full));
         }
         "resume" => {
-            let id = rest.first().ok_or("Usage: multiclock resume <timer_id>")?;
+            let id = rest.first().ok_or("Usage: rustclock resume <timer_id>")?;
             let full = client.resume_timer(id)?;
             println!("Resumed: {}", short_id(&full));
         }
         "archive" => {
-            let id = rest.first().ok_or("Usage: multiclock archive <timer_id>")?;
+            let id = rest.first().ok_or("Usage: rustclock archive <timer_id>")?;
             let full = client.archive_timer(id)?;
             println!("Archived: {}", short_id(&full));
         }
         "unarchive" => {
             let id = rest
                 .first()
-                .ok_or("Usage: multiclock unarchive <timer_id>")?;
+                .ok_or("Usage: rustclock unarchive <timer_id>")?;
             let full = client.unarchive_timer(id)?;
             println!("Unarchived: {}", short_id(&full));
         }
@@ -173,7 +173,7 @@ fn run_command(args: &[String]) -> Result<(), String> {
         }
         "edit" => {
             let id = rest.first().ok_or(
-                "Usage: multiclock edit <timer_id> [--desc \"...\"] [--notes \"...\"] [--rate N]",
+                "Usage: rustclock edit <timer_id> [--desc \"...\"] [--notes \"...\"] [--rate N]",
             )?;
             let mut desc = None;
             let mut notes = None;
@@ -205,7 +205,7 @@ fn run_command(args: &[String]) -> Result<(), String> {
         "log" => {
             if rest.len() < 4 {
                 return Err(
-                    "Usage: multiclock log <client> <task> <rate> <minutes> [--date YYYY-MM-DD] [--notes \"...\"]"
+                    "Usage: rustclock log <client> <task> <rate> <minutes> [--date YYYY-MM-DD] [--notes \"...\"]"
                         .to_string(),
                 );
             }
@@ -261,7 +261,7 @@ fn run_command(args: &[String]) -> Result<(), String> {
             }
             let (Some(f), Some(t)) = (from, to) else {
                 return Err(
-                    "Usage: multiclock summary --from YYYY-MM-DD --to YYYY-MM-DD [--group client|task|day]"
+                    "Usage: rustclock summary --from YYYY-MM-DD --to YYYY-MM-DD [--group client|task|day]"
                         .to_string(),
                 );
             };
@@ -310,7 +310,7 @@ fn run_command(args: &[String]) -> Result<(), String> {
             }
             let (Some(f), Some(t)) = (from, to) else {
                 return Err(
-                    "Usage: multiclock export --from YYYY-MM-DD --to YYYY-MM-DD [--client NAME]"
+                    "Usage: rustclock export --from YYYY-MM-DD --to YYYY-MM-DD [--client NAME]"
                         .to_string(),
                 );
             };

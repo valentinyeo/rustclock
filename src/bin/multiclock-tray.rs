@@ -33,13 +33,13 @@ fn handle_cli_flags(args: &[String]) -> Option<ExitCode> {
     let first = args.first().map(String::as_str)?;
     match first {
         "--version" | "-V" => {
-            println!("multiclock-tray {VERSION}");
+            println!("rustclock-tray {VERSION}");
             Some(ExitCode::SUCCESS)
         }
         "--help" | "-h" => {
             println!(
-                "multiclock-tray {VERSION}\n\n\
-                 Power-aware Windows system tray companion for Multi-Clock.\n\n\
+                "rustclock-tray {VERSION}\n\n\
+                 Power-aware Windows system tray companion for RustClock.\n\n\
                  Flags:\n  --version\n  --help\n  --doctor\n  --self-test"
             );
             Some(ExitCode::SUCCESS)
@@ -60,7 +60,7 @@ fn handle_cli_flags(args: &[String]) -> Option<ExitCode> {
                 Some(ExitCode::SUCCESS)
             }
             Err(err) => {
-                eprintln!("multiclock-tray self-test failed: {err}");
+                eprintln!("rustclock-tray self-test failed: {err}");
                 Some(ExitCode::from(1))
             }
         },
@@ -75,7 +75,7 @@ fn main() -> ExitCode {
         return code;
     }
     eprintln!(
-        "multiclock-tray GUI runs on Windows. Use `multiclock` CLI on Linux, or pass --self-test."
+        "rustclock-tray GUI runs on Windows. Use `rustclock` CLI on Linux, or pass --self-test."
     );
     ExitCode::from(1)
 }
@@ -618,7 +618,7 @@ mod win_tray {
             }
             self.last_tray_count = Some(count);
             let tip = format!(
-                "MultiClock - {count} timer{}",
+                "RustClock - {count} timer{}",
                 if count == 1 { "" } else { "s" }
             );
             let wt = to_wide(&tip);
@@ -1034,7 +1034,7 @@ mod win_tray {
                     let mut pt = POINT { x: 0, y: 0 };
                     GetCursorPos(&mut pt);
                     let menu = CreatePopupMenu();
-                    let v = to_wide(&format!("MultiClock Tray v{}", env!("CARGO_PKG_VERSION")));
+                    let v = to_wide(&format!("RustClock Tray v{}", env!("CARGO_PKG_VERSION")));
                     let d = to_wide("Open Dashboard");
                     let r = to_wide("Restart");
                     let e = to_wide("Exit");
@@ -1252,8 +1252,8 @@ mod win_tray {
             let font_bold = CreateFontW(-14, 0, 0, 0, 700, 0, 0, 0, 0, 0, 0, 0, 0, face.as_ptr());
             let font_small = CreateFontW(-11, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 0, face.as_ptr());
 
-            let main_cls = to_wide("MultiClockMain");
-            let pop_cls = to_wide("MultiClockPopup");
+            let main_cls = to_wide("RustClockMain");
+            let pop_cls = to_wide("RustClockPopup");
             let mut wc: WNDCLASSEXW = std::mem::zeroed();
             wc.cbSize = std::mem::size_of::<WNDCLASSEXW>() as u32;
             wc.lpfnWndProc = Some(main_wnd_proc);
@@ -1270,7 +1270,7 @@ mod win_tray {
             pc.lpszClassName = pop_cls.as_ptr();
             RegisterClassExW(&pc);
 
-            let title = to_wide("MultiClock");
+            let title = to_wide("RustClock");
             let main_hwnd = CreateWindowExW(
                 0,
                 main_cls.as_ptr(),
@@ -1609,7 +1609,7 @@ mod win_tray {
             } else {
                 LoadIconW(null_mut(), IDI_APPLICATION)
             };
-            let tip = to_wide("MultiClock");
+            let tip = to_wide("RustClock");
             nid.szTip[..tip.len()].copy_from_slice(&tip);
             Shell_NotifyIconW(NIM_ADD, &nid);
 

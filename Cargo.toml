@@ -1,5 +1,5 @@
 [package]
-name = "multiclock-rs"
+name = "rustclock"
 version = "0.2.0"
 edition = "2021"
 description = "Parallel time-tracker CLI and Windows power-aware system tray app rewritten in Rust"
@@ -10,11 +10,11 @@ name = "multiclock_rs"
 path = "src/lib.rs"
 
 [[bin]]
-name = "multiclock"
+name = "rustclock"
 path = "src/bin/multiclock.rs"
 
 [[bin]]
-name = "multiclock-tray"
+name = "rustclock-tray"
 path = "src/bin/multiclock-tray.rs"
 
 [features]
