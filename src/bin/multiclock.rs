@@ -96,8 +96,8 @@ fn run_command(args: &[String]) -> Result<(), String> {
                 return Ok(());
             }
             println!(
-                "{:<10} {:<16} {:<28} {:<12} {}",
-                "ID", "CLIENT", "TASK", "ELAPSED", "EARNED"
+                "{:<10} {:<16} {:<28} {:<12} EARNED",
+                "ID", "CLIENT", "TASK", "ELAPSED"
             );
             println!("{}", "-".repeat(76));
             for t in timers {
@@ -333,7 +333,7 @@ fn run_command(args: &[String]) -> Result<(), String> {
                 println!("No clients");
                 return Ok(());
             }
-            println!("{:<24} {}", "CLIENT", "RATE");
+            println!("{:<24} RATE", "CLIENT");
             println!("{}", "-".repeat(34));
             for c in clients {
                 println!(

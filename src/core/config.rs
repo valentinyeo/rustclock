@@ -105,7 +105,9 @@ impl Config {
     pub fn load_from_env_and_disk() -> Result<Self, String> {
         let env_url = env::var("MULTICLOCK_URL").ok();
         let env_key = env::var("MULTICLOCK_API_KEY").ok();
-        let file_content = Self::default_config_path().as_deref().and_then(read_config_file);
+        let file_content = Self::default_config_path()
+            .as_deref()
+            .and_then(read_config_file);
         Self::resolve(
             env_url.as_deref(),
             env_key.as_deref(),
