@@ -249,11 +249,58 @@ mod win_tray {
         static TRAY: RefCell<Option<TrayState>> = const { RefCell::new(None) };
     }
 
-    fn with_tray<F, R>(f: F) -> R
+    fn with_tray<F, R>(f: F) -> Option<R>
     where
         F: FnOnce(&mut TrayState) -> R,
     {
-        TRAY.with(|c| f(c.borrow_mut().as_mut().expect("tray initialized")))
+        TRAY.with(|c| {
+            let mut b = c.try_borrow_mut().ok()?;
+            Some(f(b.as_mut()?))
+        })
+    }
+
+    unsafe fn show_popup_outer() {
+        let Some(popup_hwnd) = with_tray(|st| st.popup_hwnd) else {
+            return;
+        };
+        let mut pt = POINT { x: 0, y: 0 };
+        GetCursorPos(&mut pt);
+        let sw = GetSystemMetrics(SM_CXSCREEN);
+        let sh = GetSystemMetrics(SM_CYSCREEN);
+        let x = (pt.x - POPUP_W / 2).clamp(0, (sw - POPUP_W).max(0));
+        let y = (pt.y - POPUP_H).clamp(0, (sh - POPUP_H).max(0));
+        SetWindowPos(
+            popup_hwnd,
+            null_mut(),
+            x,
+            y,
+            0,
+            0,
+            SWP_NOSIZE | SWP_NOACTIVATE,
+        );
+        ShowWindow(popup_hwnd, SW_SHOW);
+        SetForegroundWindow(popup_hwnd);
+        with_tray(|st| {
+            st.popup_visible = true;
+            st.sync_poll_timer();
+            st.refresh_data();
+        });
+    }
+
+    unsafe fn hide_popup_outer() {
+        let popup_hwnd = with_tray(|st| {
+            if st.popup_visible {
+                st.popup_visible = false;
+                st.sync_poll_timer();
+                Some(st.popup_hwnd)
+            } else {
+                None
+            }
+        })
+        .flatten();
+        if let Some(hwnd) = popup_hwnd {
+            ShowWindow(hwnd, SW_HIDE);
+        }
     }
 
     fn to_wide(s: &str) -> Vec<u16> {
@@ -699,39 +746,6 @@ mod win_tray {
             }
         }
 
-        fn show_popup(&mut self) {
-            unsafe {
-                let mut pt = POINT { x: 0, y: 0 };
-                GetCursorPos(&mut pt);
-                let sw = GetSystemMetrics(SM_CXSCREEN);
-                let sh = GetSystemMetrics(SM_CYSCREEN);
-                let x = (pt.x - POPUP_W / 2).clamp(0, (sw - POPUP_W).max(0));
-                let y = (pt.y - POPUP_H).clamp(0, (sh - POPUP_H).max(0));
-                SetWindowPos(
-                    self.popup_hwnd,
-                    null_mut(),
-                    x,
-                    y,
-                    0,
-                    0,
-                    SWP_NOSIZE | SWP_NOACTIVATE,
-                );
-                ShowWindow(self.popup_hwnd, SW_SHOW);
-                SetForegroundWindow(self.popup_hwnd);
-            }
-            self.popup_visible = true;
-            self.sync_poll_timer();
-            self.refresh_data();
-        }
-
-        fn hide_popup(&mut self) {
-            unsafe {
-                ShowWindow(self.popup_hwnd, SW_HIDE);
-            }
-            self.popup_visible = false;
-            self.sync_poll_timer();
-        }
-
         fn hide_edit_panel(&mut self) {
             self.editing_timer_id = None;
             unsafe {
@@ -1010,13 +1024,12 @@ mod win_tray {
             WM_TRAYICON => {
                 let ev = (lp as usize & 0xFFFF) as u32;
                 if ev == WM_LBUTTONUP {
-                    with_tray(|st| {
-                        if st.popup_visible {
-                            st.hide_popup();
-                        } else {
-                            st.show_popup();
-                        }
-                    });
+                    let visible = with_tray(|st| st.popup_visible).unwrap_or(false);
+                    if visible {
+                        hide_popup_outer();
+                    } else {
+                        show_popup_outer();
+                    }
                 } else if ev == WM_RBUTTONUP {
                     let mut pt = POINT { x: 0, y: 0 };
                     GetCursorPos(&mut pt);
@@ -1042,7 +1055,9 @@ mod win_tray {
                     MENU_EXIT => {
                         DestroyWindow(hwnd);
                     }
-                    MENU_DASHBOARD => with_tray(|st| st.open_dashboard()),
+                    MENU_DASHBOARD => {
+                        with_tray(|st| st.open_dashboard());
+                    }
                     MENU_RESTART => restart_app(hwnd),
                     _ => {}
                 }
@@ -1061,11 +1076,7 @@ mod win_tray {
         match msg {
             WM_ACTIVATE => {
                 if (wp & 0xFFFF) == 0 {
-                    with_tray(|st| {
-                        if st.popup_visible {
-                            st.hide_popup();
-                        }
-                    });
+                    hide_popup_outer();
                 }
                 0
             }
