@@ -1,6 +1,6 @@
 [package]
 name = "rustclock"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "Parallel time-tracker CLI and Windows power-aware system tray app rewritten in Rust"
 license = "MIT"
